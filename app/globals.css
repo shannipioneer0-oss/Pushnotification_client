@@ -24,3 +24,41 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+
+.custom-tooltip {
+  @apply relative cursor-help;
+
+  &::after {
+    /* Grabs text from data-tip="" attribute */
+    content: attr(data-tip);
+    
+    /* Position: Centered above the div */
+    @apply absolute bottom-full left-1/2 -translate-x-1/2 mb-2;
+    
+    /* Styling: Using Tailwind utilities */
+    @apply invisible opacity-0 z-50 px-2 py-1 rounded shadow-xl;
+    @apply bg-gray-900 text-white text-[10px] font-medium;
+    @apply transition-all duration-200 ease-out;
+    
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* The little triangle (arrow) */
+  &::before {
+    content: '';
+    @apply absolute bottom-full left-1/2 -translate-x-1/2;
+    @apply invisible opacity-0 z-50 border-4 border-transparent border-t-gray-900;
+    @apply transition-all duration-200 ease-out;
+    pointer-events: none;
+    margin-bottom: 2px;
+  }
+
+  /* Show both on hover */
+  &:hover::after,
+  &:hover::before {
+    @apply visible opacity-100;
+  }
+}
